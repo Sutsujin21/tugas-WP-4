@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Rifqy Fauzi Prabowo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #ffffff;
+            --text: #1e293b;
+            --card-bg: #f8fafc;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --text: #f1f5f9;
+            --card-bg: #1e293b;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: var(--text); transition: 0.3s; scroll-behavior: smooth; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 80px 0; }
+        .highlight { color: var(--primary); }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; }
+
+        /* Navbar */
+        .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.2rem 0; background: var(--nav-bg); backdrop-filter: blur(10px); transition: 0.3s; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: 0.3s; }
+        #theme-toggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text); }
+
+        /* Hero */
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 3rem; min-height: 90vh; }
+        .profile-img { width: 100%; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; animation: morph 6s infinite ease-in-out; border: 4px solid var(--primary); object-fit: cover; aspect-ratio: 1/1; }
+        @keyframes morph { 0%,100% { border-radius: 30% 70% 70% 30%; } 50% { border-radius: 60% 40% 30% 70%; } }
+
+        /* Buttons */
+        .btn-container { display: flex; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+        .btn { padding: 0.8rem 2rem; background: var(--primary); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; transition: 0.3s; border: 2px solid var(--primary); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3); }
+        
+        /* Hire Me Button Specific Style */
+        .btn-outline { background: transparent; color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        /* Grid System */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .card, .fav-card { background: var(--card-bg); padding: 2rem; border-radius: 20px; text-align: center; transition: 0.4s; box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+        .card:hover, .fav-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .fav-img-container { width: 100%; height: 250px; overflow: hidden; border-radius: 15px; margin-bottom: 1.5rem; }
+        .fav-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Form */
+        .contact-card { max-width: 600px; margin: 0 auto; text-align: center; background: var(--card-bg); padding: 3rem; border-radius: 30px; }
+        input, textarea { width: 100%; padding: 1rem; margin: 0.5rem 0; border-radius: 10px; border: 1px solid #ddd; background: transparent; color: var(--text); }
+
+        /* Animation */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { text-align: center; padding: 2rem; margin-top: 4rem; opacity: 0.7; }
+
+        @media (max-width: 768px) { 
+            .grid-3 { grid-template-columns: 1fr; } 
+            .hero-grid { grid-template-columns: 1fr; text-align: center; } 
+            .nav-links { display: none; }
+            .btn-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <nav class="navbar">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">RIFQY<span>DEV</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#hobby">Hobby</a></li>
+                <li><a href="#ufc">UFC</a></li>
+                <li><a href="#inspiration">Inspiration</a></li>
+            </ul>
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <header id="home" class="hero section">
+        <div class="container hero-grid">
+            <div class="hero-text reveal">
+                <h1>Halo, Saya <span class="highlight">Rifqy Fauzi Prabowo</span> 👋</h1>
+                <p>Mahasiswa Sistem Informasi Universitas Muhammadiyah Sumatera Utara yang memiliki minat besar pada teknologi, kecerdasan buatan (AI), dan pengembangan web. Saya senang mempelajari hal baru serta terus mengembangkan kemampuan untuk menciptakan solusi digital yang inovatif.</p>
+                <div class="btn-container">
+                    <a href="#contact" class="btn">Hubungi Saya</a>
+                    <a href="https://wa.me/628XXXXXXXXXX" class="btn btn-outline">Hire Me 💼</a>
+                </div>
+            </div>
+            <div class="hero-img-wrapper reveal">
+                <img src="Rifqy1.jpeg" alt="Profil" class="profile-img">
+            </div>
+        </div>
+    </header>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">My <span class="highlight">Skills</span></h2>
+            <div class="grid-3">
+                <div class="card reveal"><i class="fas fa-code fa-3x highlight"></i><h3>HTML</h3><p>Struktur Web</p></div>
+                <div class="card reveal"><i class="fas fa-database fa-3x highlight"></i><h3>CSS</h3><p>Desain & Estetika</p></div>
+                <div class="card reveal"><i class="fas fa-paint-brush fa-3x highlight"></i><h3>JavaScript</h3><p>Interaktivitas</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hobby" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">My <span class="highlight">Hobbies</span></h2>
+            <div class="grid-3">
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="leeziijia.webp"></div><h3>Playing Badminton</h3></div>
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="travel.jpeg"></div><h3>Traveling</h3></div>
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="watching.jpeg"></div><h3>Watching Movie</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ufc" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">Favorite <span class="highlight">UFC Fighters</span></h2>
+            <div class="grid-3">
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="khamzat.jpeg"></div><h3>Khamzat Chimaev</h3></div>
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="Islam.png"></div><h3>Islam Makhachev</h3></div>
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="Ilia.webp"></div><h3>Ilia Topuria</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="inspiration" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">My <span class="highlight">Inspiration</span></h2>
+            <div class="grid-3">
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="tom-lembong.webp"></div><h3>Tom Lembong</h3><p>Former Trade Minister & Writer</p></div>
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="purbaya1.jpg"></div><h3>Purbaya Yudhi Sadewa</h3><p>Minister Of Finance</p></div>
+                <div class="fav-card reveal"><div class="fav-img-container"><img src="gita1.jpg"></div><h3>Gita Wirjawan</h3><p>Former Trade Minister</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-card reveal">
+                <h2>Contact Me 📩</h2>
+                <form>
+                    <input type="text" placeholder="Nama">
+                    <input type="email" placeholder="Email">
+                    <textarea rows="4" placeholder="Pesan"></textarea>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Kirim</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2026 Rifqy Fauzi Prabowo | Dibuat dengan ❤️</p></footer>
+
+    <script>
+        // Dark Mode
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        });
+
+        // Animation Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
